@@ -19,6 +19,12 @@
 
 ## 🚀 Installation
 
+- Install from command line (Recommended)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/pakeelz/pomotimer/main/install.sh | bash
+```
+
+-- Install from cargo
+```bash
+cargo install pomotimer
 ```

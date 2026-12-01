@@ -1,7 +1,8 @@
 [package]
 name = "pomotimer"
-version = "0.0.8"
+version = "0.0.9"
 edition = "2024"
+authors = ["Pakel <wppakel@gmail.com>"]
 license = "MIT"
 description = "Pomodoro Timer on CLI"
 readme = "README.md"
