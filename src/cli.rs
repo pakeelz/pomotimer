@@ -1,6 +1,7 @@
 use clap::{CommandFactory, Parser};
 
 #[derive(Parser)]
+#[command(version, about, long_about, author)]
 pub struct Cli {
     /// Timer in minutes
     #[arg(default_value_t = 30)]

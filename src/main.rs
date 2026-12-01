@@ -8,12 +8,13 @@ mod setup;
 #[tokio::main]
 async fn main() {
     setup::setup().await;
+    let cli = cli::Cli::parse();
 
     // Supress error message in tui
     let _gag = gag::Gag::stderr().unwrap();
-    let cli = cli::Cli::parse();
     cli.validate_arguments();
 
+    // Channel for error message
     let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
 
     let mut app = if !cli.debug {
