@@ -20,6 +20,7 @@
 
         # Toolchain Rust & library sistem yang dibutuhkan crate (misal reqwest butuh openssl)
         buildInputs = with pkgs; [
+          pkgconf
           rustc
           cargo
           rustfmt
