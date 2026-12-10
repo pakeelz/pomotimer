@@ -28,14 +28,14 @@ pub async fn handle_icon_dir(home: PathBuf) -> anyhow::Result<()> {
 
 async fn handle_icon(icon_dir: &PathBuf, url: &str) -> anyhow::Result<()> {
     if !icon_dir.exists() {
-        if let Some(basename) = icon_dir.iter().last() {
+        if let Some(basename) = icon_dir.iter().next_back() {
             println!("Downloading assets: {}", basename.to_string_lossy());
         }
         download_assets(url, icon_dir).await?;
     } else {
         let buf = tokio::fs::read(&icon_dir).await.unwrap();
         if !infer::image::is_png(&buf) {
-            if let Some(basename) = icon_dir.iter().last() {
+            if let Some(basename) = icon_dir.iter().next_back() {
                 println!("Repairing assets: {}", basename.to_string_lossy());
             }
             download_assets(url, icon_dir).await?

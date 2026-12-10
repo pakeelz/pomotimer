@@ -28,14 +28,14 @@ pub async fn handle_sound_dir(home: PathBuf) -> anyhow::Result<()> {
 
 async fn handle_sound(sound_dir: &PathBuf, url: &str) -> anyhow::Result<()> {
     if !sound_dir.exists() {
-        if let Some(basename) = sound_dir.iter().last() {
+        if let Some(basename) = sound_dir.iter().next_back() {
             println!("Downloading assets: {}", basename.to_string_lossy());
         }
         download_assets(url, sound_dir).await?;
     } else {
         let buf = tokio::fs::read(&sound_dir).await.unwrap();
         if !infer::audio::is_mp3(&buf) {
-            if let Some(basename) = sound_dir.iter().last() {
+            if let Some(basename) = sound_dir.iter().next_back() {
                 println!("Repairing assets: {}", basename.to_string_lossy());
             }
             download_assets(url, sound_dir).await?;

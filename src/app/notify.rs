@@ -22,7 +22,7 @@ impl App {
             }
         };
 
-        if let Ok(_) = Command::new("notify-send")
+        if Command::new("notify-send")
             .args([
                 "-a",
                 "Pomotimer",
@@ -33,15 +33,17 @@ impl App {
                 &message,
             ])
             .spawn()
+            .is_ok()
         {
-            if let Ok(_) = play(sound_path) {}
+            let _ = play(sound_path).is_ok();
+            // if let Ok(_) = play(sound_path) {}
         }
     }
 }
 
 fn play(path_sound: PathBuf) -> anyhow::Result<()> {
-    if let Err(_) = Command::new("paplay").arg(&path_sound).spawn() {
-        let path_sound = path_sound.to_str().unwrap_or_else(|| "");
+    if Command::new("paplay").arg(&path_sound).spawn().is_err() {
+        let path_sound = path_sound.to_str().unwrap_or("");
         Command::new("pw-cat").args(["-p", path_sound]).spawn()?;
     }
     anyhow::Ok(())

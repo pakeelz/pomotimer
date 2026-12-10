@@ -23,8 +23,6 @@ async fn main() {
         App::debug_mode()
     };
 
-    crossterm::terminal::SetTitle("Pomotimer");
-
     let mut terminal = ratatui::init();
     if let Err(e) = app.run(&mut terminal).await {
         tx.send(e).unwrap();
@@ -34,6 +32,6 @@ async fn main() {
 
     if let Ok(e) = rx.try_recv() {
         drop(_gag);
-        eprintln!("{}", e.to_string())
+        eprintln!("{}", e)
     }
 }
